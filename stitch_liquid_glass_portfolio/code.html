@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Portfolio - Designing Calm in a Digital World</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-variant": "#cde5ff",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#edf4ff",
+                        "surface-container": "#e2efff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#001d32",
+                        "outline": "#717881",
+                        "on-secondary-fixed": "#00201c",
+                        "secondary-container": "#a8f0e3",
+                        "outline-variant": "#c0c7d1",
+                        "primary-fixed": "#cfe5ff",
+                        "surface-bright": "#f7f9ff",
+                        "surface-tint": "#00629d",
+                        "secondary-fixed-dim": "#8dd4c7",
+                        "surface": "#f7f9ff",
+                        "on-secondary-container": "#256f65",
+                        "on-tertiary-fixed-variant": "#584401",
+                        "on-tertiary-fixed": "#241a00",
+                        "primary": "#00629d",
+                        "on-primary-container": "#00385d",
+                        "primary-fixed-dim": "#99cbff",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#0d334e",
+                        "primary-container": "#5ba4e6",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#cde5ff",
+                        "surface-container-high": "#d8eaff",
+                        "secondary-fixed": "#a8f0e3",
+                        "on-secondary-fixed-variant": "#005047",
+                        "on-tertiary-container": "#443400",
+                        "background": "#f7f9ff",
+                        "on-primary-fixed-variant": "#004a78",
+                        "inverse-on-surface": "#e8f2ff",
+                        "on-primary-fixed": "#001d34",
+                        "on-surface-variant": "#404750",
+                        "secondary": "#1d695f",
+                        "inverse-primary": "#99cbff",
+                        "error": "#ba1a1a",
+                        "on-surface": "#001d32",
+                        "tertiary": "#725c1a",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#bddeff",
+                        "tertiary-container": "#b79c54",
+                        "tertiary-fixed": "#ffe090",
+                        "tertiary-fixed-dim": "#e1c477",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        "container-padding-mobile": "24px",
+                        "stack-lg": "48px",
+                        "unit": "8px",
+                        "container-padding-desktop": "64px",
+                        "stack-sm": "12px",
+                        "gutter": "24px",
+                        "stack-md": "24px"
+                    },
+                    fontFamily: {
+                        "body-lg": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "title-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    fontSize: {
+                        "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "label-caps": ["12px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "700" }],
+                        "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "headline-lg-mobile": ["24px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "title-md": ["20px", { lineHeight: "28px", fontWeight: "500" }],
+                        "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "600" }],
+                        "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-top: 1px solid rgba(255, 255, 255, 0.8);
+            border-left: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 20px 40px rgba(91, 164, 230, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 0.5px solid rgba(255, 255, 255, 0.6);
+            border-top: 1px solid rgba(255, 255, 255, 0.8);
+            border-left: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 30px rgba(91, 164, 230, 0.05);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.7s ease;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .glass-card:hover::after {
+                left: 200%;
+            }
+            .glass-card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 20px 40px rgba(91, 164, 230, 0.15);
+                background: rgba(255, 255, 255, 0.45);
+            }
+        }
+
+        .glass-button-primary {
+            background-color: #5BA4E6;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 4px 14px rgba(91, 164, 230, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @media (prefers-reduced-motion: no-preference) {
+            .glass-button-primary:hover {
+                background-color: #4A93D6;
+                box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 8px 24px rgba(91, 164, 230, 0.4);
+                transform: translateY(-2px);
+            }
+        }
+
+        .glass-button-secondary {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @media (prefers-reduced-motion: no-preference) {
+            .glass-button-secondary:hover {
+                background: rgba(255, 255, 255, 0.6);
+                transform: translateY(-2px);
+                box-shadow: 0 8px 20px rgba(91, 164, 230, 0.1);
+            }
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+            backdrop-filter: blur(8px);
+        }
+        
+        .glass-input:focus {
+            outline: none;
+            border-color: rgba(91, 164, 230, 0.5);
+            background: rgba(255, 255, 255, 0.7);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02), 0 0 0 3px rgba(91, 164, 230, 0.2);
+        }
+
+        .bg-gradient-ocean {
+            background: linear-gradient(135deg, #FFFFFF 0%, #EAF6FF 50%, #DFF7F5 100%);
+        }
+
+        .mesh-gradient-card {
+            background: linear-gradient(135deg, #8FD6C9 0%, #5BA4E6 100%);
+        }
+
+        /* Ambient Mist */
+        .ambient-mist-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -10;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .mist-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.5;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .mist-blob {
+                animation: float 20s infinite alternate ease-in-out;
+            }
+            .mist-1 {
+                width: 60vw;
+                height: 60vw;
+                background: rgba(143, 214, 201, 0.3);
+                top: -10%;
+                left: -10%;
+            }
+            .mist-2 {
+                width: 70vw;
+                height: 70vw;
+                background: rgba(91, 164, 230, 0.2);
+                bottom: -20%;
+                right: -10%;
+                animation-duration: 25s;
+                animation-delay: -5s;
+            }
+            @keyframes float {
+                0% { transform: translate(0, 0) scale(1); }
+                100% { transform: translate(5%, 10%) scale(1.05); }
+            }
+        }
+
+        /* Liquid Light Ray */
+        .liquid-light-ray {
+            background-image: radial-gradient(
+                circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
+                rgba(255,255,255,0.8) 0%, 
+                rgba(255,255,255,0.2) 40%, 
+                transparent 70%
+            );
+        }
+
+        /* Ripple Effect */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple-anim 0.6s linear;
+            background-color: rgba(255, 255, 255, 0.5);
+            pointer-events: none;
+        }
+        
+        @media (prefers-reduced-motion: no-preference) {
+            @keyframes ripple-anim {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        }
+
+        /* Scroll Reveal */
+        @media (prefers-reduced-motion: no-preference) {
+            .reveal-element {
+                opacity: 0;
+                transform: translateY(40px);
+                transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+            .reveal-active {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition-duration: 0.01ms !important;
+            }
+            .reveal-element {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-ocean min-h-screen text-on-surface font-body-lg antialiased selection:bg-primary-container selection:text-white relative">
+<!-- Ambient Mist Background -->
+<div class="ambient-mist-container">
+<div class="mist-blob mist-1"></div>
+<div class="mist-blob mist-2"></div>
+</div>
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 border-b border-white/20 shadow-[0_20px_40px_rgba(91,164,230,0.1)] bg-white/30 backdrop-blur-[40px] transition-all duration-300" id="navbar">
+<div class="max-w-[1200px] mx-auto px-container-padding-mobile md:px-container-padding-desktop h-20 flex justify-between items-center">
+<a class="font-display-lg text-[24px] font-semibold tracking-tight text-on-surface nav-logo" href="#home">PORTFOLIO</a>
+<!-- Desktop Nav -->
+<div class="hidden md:flex items-center gap-8">
+<a class="font-body-lg text-primary border-b-2 border-primary pb-1 active-nav-link nav-item" href="#home">Home</a>
+<a class="font-body-lg text-on-surface-variant hover:text-primary transition-colors nav-item" href="#about">About Me</a>
+<a class="font-body-lg text-on-surface-variant hover:text-primary transition-colors nav-item" href="#projects">Projects</a>
+<a class="font-body-lg text-on-surface-variant hover:text-primary transition-colors nav-item" href="#contact">Contact Me</a>
+</div>
+<a class="glass-button-primary hidden md:flex items-center justify-center px-6 py-2.5 rounded-full font-body-lg text-on-primary bg-primary-container hover:bg-[#4A93D6] transition-colors shadow-sm" href="#contact">
+                Get in Touch
+            </a>
+<!-- Mobile Menu Button -->
+<button class="md:hidden text-on-surface p-2 glass-button-secondary rounded-lg" id="mobile-menu-btn">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="pt-32 pb-24 max-w-[1200px] mx-auto px-container-padding-mobile md:px-container-padding-desktop flex flex-col gap-[120px]">
+<!-- Section 1: Home -->
+<section class="min-h-[819px] flex flex-col md:flex-row items-center justify-center gap-12 relative scroll-mt-32 reveal-element" id="home">
+<div class="flex-1 flex flex-col items-center md:items-start text-center md:text-left z-10">
+<span class="font-label-caps text-label-caps text-primary tracking-widest uppercase mb-4 opacity-80">Product Designer &amp; Visual Storyteller</span>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-6 leading-tight max-w-2xl">Designing Calm in a Digital World</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-lg leading-relaxed">
+                    Crafting serene, intuitive digital experiences that breathe life into interfaces and simplify the complex.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+<a class="glass-button-primary px-8 py-4 rounded-xl font-title-md text-title-md text-white flex items-center justify-center gap-2" href="#projects">
+                        View Projects
+                        <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</a>
+<a class="glass-button-secondary px-8 py-4 rounded-xl font-title-md text-title-md text-on-surface flex items-center justify-center" href="#about">
+                        About Me
+                    </a>
+</div>
+</div>
+<div class="flex-1 flex justify-center relative parallax-element">
+<!-- Abstract Glass Placeholder -->
+<div class="w-64 h-64 md:w-96 md:h-96 rounded-full glass-panel liquid-light-ray flex items-center justify-center relative z-10 overflow-hidden" id="hero-glass">
+<span class="font-display-lg text-[72px] text-primary/80 font-bold tracking-tighter relative z-10 pointer-events-none">JS</span>
+</div>
+<!-- Decorative background elements -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-[#8FD6C9]/30 blur-3xl rounded-full -z-10"></div>
+<div class="absolute top-0 right-0 w-32 h-32 bg-[#5BA4E6]/30 blur-2xl rounded-full -z-10"></div>
+</div>
+</section>
+<!-- Section 2: About Me -->
+<section class="scroll-mt-32 reveal-element" id="about">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+<div class="md:col-span-5 space-y-6">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">About Me</h2>
+<div class="w-12 h-1 bg-primary rounded-full"></div>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        I believe that great design is invisible—it feels natural, effortless, and calm. My approach blends meticulous user research with high-end aesthetic precision.
+                    </p>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        With over 6 years of experience shaping digital products, I focus on creating interfaces that respect the user's time and cognitive load, drawing inspiration from natural environments and physical materials.
+                    </p>
+</div>
+<div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 parallax-container">
+<!-- Glass Card 1 -->
+<div class="glass-card p-8 rounded-2xl flex flex-col gap-4 parallax-element" data-speed="0.05">
+<div class="w-12 h-12 rounded-full bg-[#5BA4E6]/10 flex items-center justify-center text-primary mb-2">
+<span class="material-symbols-outlined">palette</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Visual Identity</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Crafting cohesive visual languages that communicate brand values through color, typography, and space.</p>
+</div>
+<!-- Glass Card 2 -->
+<div class="glass-card p-8 rounded-2xl flex flex-col gap-4 sm:translate-y-8 parallax-element" data-speed="0.1">
+<div class="w-12 h-12 rounded-full bg-[#8FD6C9]/20 flex items-center justify-center text-[#256f65] mb-2">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">UX Strategy</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Mapping complex journeys into simple, intuitive pathways that guide users effortlessly.</p>
+</div>
+<!-- Glass Card 3 -->
+<div class="glass-card p-8 rounded-2xl flex flex-col gap-4 sm:col-span-2 sm:w-[calc(50%-12px)] parallax-element" data-speed="0.08">
+<div class="w-12 h-12 rounded-full bg-[#F8D98A]/20 flex items-center justify-center text-[#725c1a] mb-2">
+<span class="material-symbols-outlined">animation</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Motion Design</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Bringing interfaces to life with subtle, purposeful animations that provide feedback and delight.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Projects -->
+<section class="scroll-mt-32 space-y-12 reveal-element" id="projects">
+<div class="text-center space-y-4">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Selected Projects</h2>
+<div class="w-12 h-1 bg-primary rounded-full mx-auto"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Project 1 -->
+<div class="glass-card rounded-2xl overflow-hidden flex flex-col group parallax-element" data-speed="0.04">
+<div class="h-64 mesh-gradient-card relative overflow-hidden">
+<div class="absolute inset-0 bg-white/10 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl transform scale-50 group-hover:scale-100 transition-transform duration-300">open_in_new</span>
+</div>
+</div>
+<div class="p-8 flex flex-col flex-1 gap-4 z-10 bg-white/20">
+<h3 class="font-title-md text-title-md text-on-surface">Aura Wellness</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex-1">A mindful meditation app designed with soft glassmorphism and calming color transitions to reduce anxiety.</p>
+<div class="flex flex-wrap gap-2 mt-2">
+<span class="px-3 py-1 rounded-full bg-[#7EE3D8]/20 text-[#005047] font-label-caps text-[10px]">Figma</span>
+<span class="px-3 py-1 rounded-full bg-[#7EE3D8]/20 text-[#005047] font-label-caps text-[10px]">Protopie</span>
+</div>
+<div class="flex gap-4 mt-4 pt-4 border-t border-white/30">
+<a class="font-body-sm text-body-sm text-primary hover:text-[#4A93D6] transition-colors flex items-center gap-1 group/link" href="#">Live <span class="material-symbols-outlined text-[16px] group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 transition-transform">arrow_outward</span></a>
+</div>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="glass-card rounded-2xl overflow-hidden flex flex-col group parallax-element" data-speed="0.06">
+<div class="h-64 mesh-gradient-card relative overflow-hidden" style="background: linear-gradient(135deg, #a8f0e3 0%, #cfe5ff 100%);">
+<div class="absolute inset-0 bg-white/10 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl transform scale-50 group-hover:scale-100 transition-transform duration-300">open_in_new</span>
+</div>
+</div>
+<div class="p-8 flex flex-col flex-1 gap-4 z-10 bg-white/20">
+<h3 class="font-title-md text-title-md text-on-surface">Lumine OS</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex-1">A conceptual operating system interface exploring deep layered translucency and light-based hierarchy.</p>
+<div class="flex flex-wrap gap-2 mt-2">
+<span class="px-3 py-1 rounded-full bg-[#7EE3D8]/20 text-[#005047] font-label-caps text-[10px]">React</span>
+<span class="px-3 py-1 rounded-full bg-[#7EE3D8]/20 text-[#005047] font-label-caps text-[10px]">Tailwind</span>
+</div>
+<div class="flex gap-4 mt-4 pt-4 border-t border-white/30">
+<a class="font-body-sm text-body-sm text-primary hover:text-[#4A93D6] transition-colors flex items-center gap-1 group/link" href="#">Live <span class="material-symbols-outlined text-[16px] group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 transition-transform">arrow_outward</span></a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1" href="#">GitHub</a>
+</div>
+</div>
+</div>
+<!-- Project 3 -->
+<div class="glass-card rounded-2xl overflow-hidden flex flex-col group parallax-element" data-speed="0.05">
+<div class="h-64 mesh-gradient-card relative overflow-hidden" style="background: linear-gradient(135deg, #e2efff 0%, #a8f0e3 100%);">
+<div class="absolute inset-0 bg-white/10 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl transform scale-50 group-hover:scale-100 transition-transform duration-300">open_in_new</span>
+</div>
+</div>
+<div class="p-8 flex flex-col flex-1 gap-4 z-10 bg-white/20">
+<h3 class="font-title-md text-title-md text-on-surface">Tide Banking</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex-1">Redesigning personal finance to feel less stressful through clear typography and spacious, breathable layouts.</p>
+<div class="flex flex-wrap gap-2 mt-2">
+<span class="px-3 py-1 rounded-full bg-[#7EE3D8]/20 text-[#005047] font-label-caps text-[10px]">UX Research</span>
+<span class="px-3 py-1 rounded-full bg-[#7EE3D8]/20 text-[#005047] font-label-caps text-[10px]">Figma</span>
+</div>
+<div class="flex gap-4 mt-4 pt-4 border-t border-white/30">
+<a class="font-body-sm text-body-sm text-primary hover:text-[#4A93D6] transition-colors flex items-center gap-1 group/link" href="#">Case Study <span class="material-symbols-outlined text-[16px] group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 transition-transform">arrow_outward</span></a>
+</div>
+</div>
+</div>
+<!-- Project 4 -->
+<div class="glass-card rounded-2xl overflow-hidden flex flex-col group parallax-element" data-speed="0.07">
+<div class="h-64 mesh-gradient-card relative overflow-hidden" style="background: linear-gradient(135deg, #bddeff 0%, #8dd4c7 100%);">
+<div class="absolute inset-0 bg-white/10 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl transform scale-50 group-hover:scale-100 transition-transform duration-300">open_in_new</span>
+</div>
+</div>
+<div class="p-8 flex flex-col flex-1 gap-4 z-10 bg-white/20">
+<h3 class="font-title-md text-title-md text-on-surface">Breeze Dashboard</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex-1">A B2B analytics platform that translates dense data into soft, understandable visual widgets.</p>
+<div class="flex flex-wrap gap-2 mt-2">
+<span class="px-3 py-1 rounded-full bg-[#7EE3D8]/20 text-[#005047] font-label-caps text-[10px]">Vue.js</span>
+<span class="px-3 py-1 rounded-full bg-[#7EE3D8]/20 text-[#005047] font-label-caps text-[10px]">D3.js</span>
+</div>
+<div class="flex gap-4 mt-4 pt-4 border-t border-white/30">
+<a class="font-body-sm text-body-sm text-primary hover:text-[#4A93D6] transition-colors flex items-center gap-1 group/link" href="#">Live <span class="material-symbols-outlined text-[16px] group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 transition-transform">arrow_outward</span></a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1" href="#">GitHub</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Contact Me -->
+<section class="scroll-mt-32 pb-12 reveal-element" id="contact">
+<div class="glass-panel rounded-[2rem] p-8 md:p-16">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16 relative z-10">
+<div class="space-y-8">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-4">Let's create something serene together.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Currently open for new opportunities and freelance projects. Reach out if you'd like to collaborate.</p>
+</div>
+<div class="space-y-4">
+<a class="flex items-center gap-4 group" href="mailto:hello@example.com">
+<div class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface group-hover:text-primary transition-colors">hello@example.com</span>
+</a>
+<a class="flex items-center gap-4 group" href="#">
+<div class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[20px]">link</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface group-hover:text-primary transition-colors">LinkedIn Profile</span>
+</a>
+<a class="flex items-center gap-4 group" href="#">
+<div class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[20px]">code</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface group-hover:text-primary transition-colors">Dribbble Portfolio</span>
+</a>
+</div>
+</div>
+<div>
+<form class="space-y-6">
+<div class="space-y-2">
+<label class="font-title-md text-title-md text-on-surface text-[14px]" for="name">Name</label>
+<input class="w-full glass-input rounded-xl px-4 py-3 font-body-lg text-body-lg text-on-surface placeholder:text-outline-variant transition-all" id="name" placeholder="Your name" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-title-md text-title-md text-on-surface text-[14px]" for="email">Email</label>
+<input class="w-full glass-input rounded-xl px-4 py-3 font-body-lg text-body-lg text-on-surface placeholder:text-outline-variant transition-all" id="email" placeholder="your@email.com" type="email"/>
+</div>
+<div class="space-y-2">
+<label class="font-title-md text-title-md text-on-surface text-[14px]" for="message">Message</label>
+<textarea class="w-full glass-input rounded-xl px-4 py-3 font-body-lg text-body-lg text-on-surface placeholder:text-outline-variant transition-all resize-none" id="message" placeholder="How can we help you?" rows="4"></textarea>
+</div>
+<button class="glass-button-primary w-full py-4 rounded-xl font-title-md text-title-md text-white mt-2" type="button">
+                                Send Message
+                            </button>
+</form>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 border-t border-white/20 bg-white/30 backdrop-blur-[12px]">
+<div class="max-w-[1200px] mx-auto px-container-padding-mobile md:px-container-padding-desktop flex flex-col md:flex-row justify-between items-center gap-8">
+<span class="font-title-md text-title-md font-bold text-on-surface">PORTFOLIO</span>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-opacity hover:opacity-80 focus:ring-2 focus:ring-primary/50 rounded px-2" href="#home">Home</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-opacity hover:opacity-80 focus:ring-2 focus:ring-primary/50 rounded px-2" href="#about">About Me</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-opacity hover:opacity-80 focus:ring-2 focus:ring-primary/50 rounded px-2" href="#projects">Projects</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-opacity hover:opacity-80 focus:ring-2 focus:ring-primary/50 rounded px-2" href="#contact">Contact Me</a>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">© 2024 Portfolio. All rights reserved.</span>
+</div>
+</footer>
+<script>
+        // Smooth scroll spy and IntersectionObserver for Active Nav Highlighting
+        const sections = document.querySelectorAll('section[id]');
+        const navItems = document.querySelectorAll('.nav-item');
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '-50% 0px -50% 0px',
+            threshold: 0
+        };
+
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    navItems.forEach(link => {
+                        link.classList.remove('text-primary', 'border-b-2', 'border-primary', 'pb-1');
+                        if (link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('text-primary', 'border-b-2', 'border-primary', 'pb-1');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(sec => sectionObserver.observe(sec));
+
+        // Scroll Reveal
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        
+        if (!prefersReducedMotion) {
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('reveal-active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            document.querySelectorAll('.reveal-element').forEach(el => revealObserver.observe(el));
+        } else {
+            document.querySelectorAll('.reveal-element').forEach(el => el.classList.add('reveal-active'));
+        }
+
+        // Liquid Light Ray Effect
+        const heroGlass = document.getElementById('hero-glass');
+        if (heroGlass && !prefersReducedMotion) {
+            heroGlass.addEventListener('mousemove', (e) => {
+                const rect = heroGlass.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+                heroGlass.style.setProperty('--mouse-x', `${x}%`);
+                heroGlass.style.setProperty('--mouse-y', `${y}%`);
+            });
+            heroGlass.addEventListener('mouseleave', () => {
+                heroGlass.style.setProperty('--mouse-x', `50%`);
+                heroGlass.style.setProperty('--mouse-y', `50%`);
+            });
+        }
+
+        // Button Ripple Effect
+        const buttons = document.querySelectorAll('.glass-button-primary, .glass-button-secondary');
+        buttons.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                if (prefersReducedMotion) return;
+                
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                
+                const diameter = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = `${diameter}px`;
+                ripple.style.left = `${x - diameter / 2}px`;
+                ripple.style.top = `${y - diameter / 2}px`;
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+
+        // Parallax Effect
+        if (!prefersReducedMotion) {
+            const parallaxElements = document.querySelectorAll('.parallax-element');
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+                parallaxElements.forEach(el => {
+                    const speed = el.getAttribute('data-speed') || 0.05;
+                    const yPos = -(scrollY * speed);
+                    el.style.transform = `translateY(${yPos}px)`;
+                });
+            });
+        }
+
+        // Navbar blur effect intensification on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white/50');
+                navbar.classList.remove('bg-white/30');
+            } else {
+                navbar.classList.add('bg-white/30');
+                navbar.classList.remove('bg-white/50');
+            }
+        });
+    </script>
+</body></html>
